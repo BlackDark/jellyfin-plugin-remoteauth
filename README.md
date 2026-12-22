@@ -5,7 +5,7 @@
 **Trusted-header SSO for Jellyfin 12: forward auth with Authentik, Authelia, Traefik or Caddy.**<br>
 Your reverse proxy signs users in; the plugin creates them in Jellyfin and grants libraries by group.
 
-[![CI](https://github.com/BlackDark/jellyfin-plugin-remoteauth/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackDark/jellyfin-plugin-remoteauth/actions/workflows/ci.yml)
+[![CI](https://github.com/BlackDark/jellyfin-plugin-remoteauth/actions/workflows/build.yml/badge.svg)](https://github.com/BlackDark/jellyfin-plugin-remoteauth/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/BlackDark/jellyfin-plugin-remoteauth)](https://github.com/BlackDark/jellyfin-plugin-remoteauth/releases/latest)
 [![License](https://img.shields.io/github/license/BlackDark/jellyfin-plugin-remoteauth)](LICENSE)
 
