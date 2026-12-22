@@ -10,7 +10,7 @@ Automated with [release-please](https://github.com/googleapis/release-please) fr
 | `feat:` | minor |
 | `feat!:` / `fix!:` / `BREAKING CHANGE:` | major |
 
-Merge the Release PR → tag + GitHub release → `release.yml` uploads the zip and opens a PR updating `manifest.json`, `build.yaml`, and `meta.json`, which merges itself once `check` passes.
+Merge the Release PR → tag + GitHub release → `release.yml` uploads the zip and opens a PR updating `manifest.json`, `build.yaml`, and `meta.json`, where you select "Approve workflows to run"; it merges itself once `check` passes.
 
 Git tags: `v1.0.2`. Jellyfin plugin versions: `1.0.2.0` (workflow pads).
 

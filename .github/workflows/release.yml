@@ -88,7 +88,6 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
-      actions: write # start CI on the manifest branch
       contents: write
       pull-requests: write
     steps:
@@ -176,10 +175,10 @@ jobs:
           git switch -c "$BRANCH"
           git add manifest.json build.yaml Jellyfin.Plugin.RemoteAuth/meta.json
           git commit -m "$TITLE" || exit 0
-          git push --force origin "$BRANCH"
+          remote=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          git push --force-with-lease="$BRANCH:$remote" origin "$BRANCH"
           if [ "$(gh pr list --repo "$REPO" --head "$BRANCH" --json number --jq length)" = 0 ]; then
             gh pr create --repo "$REPO" --base main --head "$BRANCH" --title "$TITLE" --body "Manifest update for ${TAG}."
           fi
-          # PRs opened with GITHUB_TOKEN start no workflows, so start the required check here.
-          gh workflow run build.yml --repo "$REPO" --ref "$BRANCH"
+          # CI on a PR opened with GITHUB_TOKEN waits for "Approve workflows to run"; then auto-merge completes.
           gh pr merge "$BRANCH" --repo "$REPO" --auto --squash
