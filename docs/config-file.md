@@ -64,4 +64,4 @@ Library GUIDs for `LibraryIds`: **Admin → Plugins → Remote Auth**, or `GET /
 
 `SecretHeaderValue` is plain text. Use `chmod 600` (or equivalent) and treat the XML as a secret.
 
-UI field reference: [README Configuration](../README.md#configuration).
+UI field reference: [Configuration](configuration.md).
