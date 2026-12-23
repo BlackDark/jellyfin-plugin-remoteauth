@@ -4,7 +4,6 @@ BUILD_DIR := dist
 
 .PHONY: build clean install docker-build docker-install package validate-manifest test
 
-# Build with local .NET SDK
 build:
 	dotnet publish $(PLUGIN_NAME)/$(PLUGIN_NAME).csproj -c Release -o $(BUILD_DIR)
 
@@ -15,7 +14,6 @@ clean:
 	rm -rf $(BUILD_DIR)
 	dotnet clean 2>/dev/null || true
 
-# Build + copy to Jellyfin plugin directory
 install: build
 	mkdir -p $(JELLYFIN_PLUGIN_DIR)
 	cp $(BUILD_DIR)/*.dll $(BUILD_DIR)/meta.json $(JELLYFIN_PLUGIN_DIR)/
@@ -28,7 +26,6 @@ docker-install: docker-build
 	mkdir -p $(JELLYFIN_PLUGIN_DIR)
 	cp $(BUILD_DIR)/*.dll $(BUILD_DIR)/meta.json $(JELLYFIN_PLUGIN_DIR)/
 
-# Build the installable zip package
 package:
 	docker build --target package --output type=local,dest=$(BUILD_DIR) .
 	@echo "Package ready: $(BUILD_DIR)/remote-auth.zip"

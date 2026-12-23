@@ -75,7 +75,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          # Create release if it doesn't exist, or upload assets to existing one
           if gh release view "${TAG}" --repo "${GH_REPO}" > /dev/null 2>&1; then
             echo "Release ${TAG} already exists — uploading assets"
             gh release upload "${TAG}" ./* --repo "${GH_REPO}" --clobber
@@ -104,7 +103,6 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           VERSION="${TAG#v}"
-          # Convert semver (1.2.3) to 4-part (1.2.3.0) if needed
           if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             VERSION="${VERSION}.0"
           fi

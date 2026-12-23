@@ -7,12 +7,10 @@ public class PluginConfiguration : BasePluginConfiguration
 {
     public bool Enabled { get; set; } = true;
 
-    // Secret header that the reverse proxy must send for every request
     public string SecretHeaderName { get; set; } = "X-Remote-Auth-Secret";
 
     public string SecretHeaderValue { get; set; } = string.Empty;
 
-    // Identity headers injected by the reverse proxy after successful auth
     public string UserHeader { get; set; } = "X-Remote-Auth-User";
 
     public string EmailHeader { get; set; } = "X-Remote-Auth-Email";
@@ -21,7 +19,6 @@ public class PluginConfiguration : BasePluginConfiguration
 
     public string GroupsHeader { get; set; } = "X-Remote-Auth-Groups";
 
-    // Delimiter used when the proxy sends multiple groups in one header value
     public string GroupsDelimiter { get; set; } = "|";
 
     // If set, users whose groups include this value are granted admin in Jellyfin
@@ -31,11 +28,8 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool AutoCreateUsers { get; set; } = true;
 
     /// <summary>
-    /// When true (default / hybrid): keep Jellyfin password login for Infuse and similar
-    /// <c>AuthenticateByName</c> clients. Successful Remote Auth SSO still works via
-    /// <c>AuthenticateDirect</c>. Users previously forced onto RemoteAuthProvider are migrated
-    /// back to DefaultAuthenticationProvider on the next successful SSO.
-    /// When false: force RemoteAuthProvider after successful RBAC (password login disabled).
+    /// true (default): keep password login for <c>AuthenticateByName</c> clients such as Infuse.
+    /// false: force RemoteAuthProvider after successful RBAC. See docs/migration.md.
     /// </summary>
     public bool AllowPasswordLogin { get; set; } = true;
 

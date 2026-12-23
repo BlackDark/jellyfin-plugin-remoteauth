@@ -9,7 +9,7 @@
 | Enable Remote Auth | true | Master on/off (`Enabled` in XML). Off → `503` on SSO endpoints |
 | Secret Header Name | `X-Remote-Auth-Secret` | Shared secret header name |
 | Secret Header Value | *(empty)* | Shared secret; blank refuses all requests (`503`) |
-| Username Header | `X-Remote-Auth-User` | Required; must match Jellyfin username exactly (case-sensitive) |
+| Username Header | `X-Remote-Auth-User` | Required; must match the Jellyfin username (case-insensitive, as in Jellyfin) |
 | Email Header | `X-Remote-Auth-Email` | Unused; kept for proxy compat |
 | Display Name Header | `X-Remote-Auth-Name` | Not written to the Jellyfin user; kept for proxy compat |
 | Groups Header | `X-Remote-Auth-Groups` | Pipe-delimited IdP groups |

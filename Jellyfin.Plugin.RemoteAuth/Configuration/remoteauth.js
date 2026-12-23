@@ -150,7 +150,6 @@ export default function (view) {
             cfg = config;
             cfg.RoleMappings = cfg.RoleMappings || [];
 
-            // General tab
             view.querySelector('#pluginEnabled').checked = cfg.Enabled !== false;
             view.querySelector('#secretHeaderName').value = cfg.SecretHeaderName || 'X-Remote-Auth-Secret';
             view.querySelector('#secretHeaderValue').value = cfg.SecretHeaderValue || '';
@@ -172,7 +171,6 @@ export default function (view) {
         });
     });
 
-    // Tabs
     view.querySelectorAll('.ra-tab').forEach(function (tab) {
         tab.addEventListener('click', function () {
             view.querySelectorAll('.ra-tab').forEach(function (t) {
@@ -192,7 +190,6 @@ export default function (view) {
         });
     });
 
-    // Add role mapping
     view.querySelector('#btnAddRoleMapping').addEventListener('click', function () {
         if (!cfg) return;
         cfg.RoleMappings.push({
@@ -206,7 +203,6 @@ export default function (view) {
         renderRoleMappings(view);
     });
 
-    // Save
     view.querySelector('#btnSave').addEventListener('click', function () {
         if (!cfg) return;
         Dashboard.showLoadingMsg();
@@ -232,7 +228,6 @@ export default function (view) {
         });
     });
 
-    // Event delegation for role mapping list
     view.querySelector('#roleMappingList').addEventListener('click', function (e) {
         if (e.target.classList.contains('remove')) {
             e.target.parentElement.remove();

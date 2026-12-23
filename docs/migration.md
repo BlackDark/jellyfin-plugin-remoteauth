@@ -4,7 +4,7 @@ Behavior when enabling Remote Auth for existing Jellyfin users, or upgrading aft
 
 ## Username match
 
-SSO username comes from the configured **Username Header** (default `X-Remote-Auth-User`). It must match the Jellyfin username **exactly** (case-sensitive Jellyfin lookup).
+SSO username comes from the configured **Username Header** (default `X-Remote-Auth-User`). It must match the Jellyfin username; Jellyfin's lookup is **case-insensitive**, so IdP accounts that differ only in letter case sign in as the same Jellyfin user.
 
 - Existing local/LDAP users with the same username are **taken over** by Remote Auth on first successful SSO login.
 - No rename/alias mapping. Change the IdP username or Jellyfin username to align.

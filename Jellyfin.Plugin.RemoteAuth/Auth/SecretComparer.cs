@@ -4,11 +4,8 @@ using System.Text;
 namespace Jellyfin.Plugin.RemoteAuth.Auth;
 
 /// <summary>
-/// Constant-time string comparison to prevent timing-based secret inference.
-/// Note: the early length check does leak whether lengths match, but this is
-/// unavoidable without HMAC. For a shared secret this is acceptable — the
-/// important property is that same-length secrets cannot be brute-forced
-/// character-by-character via timing.
+/// Constant-time comparison. The length check leaks whether lengths match, which is
+/// acceptable for a shared secret.
 /// </summary>
 public static class SecretComparer
 {
